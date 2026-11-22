@@ -1,0 +1,32 @@
+{{- with .Page.Params.research_experience }}
+<ol class="research-timeline" role="list">
+  {{- range sort . "start" "desc" }}
+  <li class="research-entry">
+    <div class="research-date">
+      <p class="research-period">
+        {{ if not .end }}Started {{ end -}}
+        <time datetime="{{ .start }}">{{ dateFormat "Jan 2006" (printf "%s-01" .start) }}</time>
+        {{- with .end }} – <time datetime="{{ . }}">{{ dateFormat "Jan 2006" (printf "%s-01" .) }}</time>{{ end }}
+      </p>
+      <p class="research-location">{{ .location }}</p>
+    </div>
+    <div class="research-details">
+      <h3>{{ .institution }}</h3>
+      <p class="research-lab">{{ .lab }}</p>
+      <p class="research-role">
+        {{ .role }}
+        {{- with .mentor }} <span aria-hidden="true">·</span> {{ . | markdownify }}{{ end }}
+      </p>
+      <div class="research-projects">
+        {{- range .projects }}
+        <div>
+          <h4>{{ .title }}</h4>
+          <p>{{ .description | markdownify }}</p>
+        </div>
+        {{- end }}
+      </div>
+    </div>
+  </li>
+  {{- end }}
+</ol>
+{{- end }}

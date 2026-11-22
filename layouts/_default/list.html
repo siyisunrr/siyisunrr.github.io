@@ -7,6 +7,7 @@
   {{ .Content }}
 </div>
 {{- end }}
+{{ partial "home_moments.html" . }}
 {{- else }} {{/* if not profileMode */}}
 
 {{- if not .IsHome | and .Title }}

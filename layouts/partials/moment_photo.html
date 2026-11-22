@@ -1,0 +1,28 @@
+{{- $photo := .photo -}}
+{{- $full := $photo.src | relURL -}}
+{{- $thumb := $full -}}
+{{- $width := 0 -}}
+{{- $height := 0 -}}
+{{- with .page.Resources.GetMatch $photo.src -}}
+  {{- $full = .RelPermalink -}}
+  {{- $preview := .Fit "1200x1200 webp q85" -}}
+  {{- $thumb = $preview.RelPermalink -}}
+  {{- $width = $preview.Width -}}
+  {{- $height = $preview.Height -}}
+{{- end -}}
+{{- $alt := $photo.alt | default $photo.caption -}}
+{{- if .cover -}}
+<img class="moment-cover{{ if gt $height $width }} moment-cover-portrait{{ end }}"
+  src="{{ $thumb }}" alt="{{ $alt }}" loading="lazy" decoding="async"
+  {{ with $width }}width="{{ . }}"{{ end }} {{ with $height }}height="{{ . }}"{{ end }}>
+{{- else -}}
+<figure class="gallery-item">
+  <a href="{{ $full }}" data-lightbox data-gallery="{{ .page.RelPermalink }}"
+    data-caption="{{ $photo.caption }}" aria-label="Enlarge: {{ $alt }}">
+    <img src="{{ $thumb }}" alt="{{ $alt }}" loading="lazy" decoding="async"
+      {{ with $width }}width="{{ . }}"{{ end }} {{ with $height }}height="{{ . }}"{{ end }}>
+    <span class="photo-zoom" aria-hidden="true">＋</span>
+  </a>
+  {{ with $photo.caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
+{{- end -}}

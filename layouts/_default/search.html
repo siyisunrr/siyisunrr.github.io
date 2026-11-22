@@ -23,7 +23,9 @@
 <div id="searchbox">
     <input id="searchInput" autofocus placeholder="{{ .Params.placeholder | default (printf "%s ↵" .Title) }}"
         aria-label="search" type="search" autocomplete="off" maxlength="64">
+    <p id="searchStatus" class="search-status" role="status">Preparing search...</p>
     <ul id="searchResults" aria-label="search results"></ul>
+    <noscript><p>Search needs JavaScript. Please browse the <a href="{{ "tags/" | relURL }}">tags</a> or <a href="{{ "archives/" | relURL }}">archive</a>.</p></noscript>
 </div>
 
 {{- end }}{{/* end main */}}

@@ -1,0 +1,32 @@
+{{ define "main" }}
+<article class="moment-single moment-{{ .Params.category }}">
+  {{ partial "breadcrumbs.html" . }}
+  <header class="moment-single-header">
+    <p class="eyebrow">{{ .Params.categoryLabel }}</p>
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Description }}</p>
+    {{ partial "moment_date.html" . }}
+  </header>
+  {{ if not .Params.gallery }}
+  <div class="moment-hero-placeholder">{{ partial "moment_placeholder.html" . }}</div>
+  {{ end }}
+  <div class="moment-body">
+    <aside class="moment-aside">{{ partial "toc.html" . }}</aside>
+    <div>
+      <div class="post-content">{{ partial "anchored_headings.html" .Content }}</div>
+      {{ partial "moment_gallery.html" . }}
+    </div>
+  </div>
+  <footer class="post-footer">
+    <ul class="post-tags">
+      {{ range .GetTerms "tags" }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+    </ul>
+    <div class="moment-actions">
+      <a href="{{ "moments/" | relURL }}">All moments</a>
+      <button type="button" data-copy-url hidden>Copy page link</button>
+      <span data-copy-status role="status"></span>
+    </div>
+    {{ partial "post_nav_links.html" . }}
+  </footer>
+</article>
+{{ end }}

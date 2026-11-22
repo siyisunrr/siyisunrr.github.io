@@ -1,0 +1,99 @@
+.profile-research-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--accent);
+  font-size: .875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .28em;
+}
+
+.home-content #research-experience {
+  margin-top: clamp(2rem, 5vw, 3.25rem);
+  scroll-margin-top: 1.5rem;
+}
+
+.research-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-content .research-entry {
+  display: grid;
+  grid-template-columns: 11.25rem minmax(0, 1fr);
+  gap: clamp(1.25rem, 4vw, 3rem);
+  margin: 0;
+  padding: 1.5rem 0 1.75rem;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.home-content .research-entry:last-child {
+  padding-bottom: .25rem;
+}
+
+.research-period {
+  color: var(--accent);
+  font-size: .875rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.research-location {
+  color: var(--secondary);
+  font-size: .875rem;
+}
+
+.research-details {
+  min-width: 0;
+  max-width: 46rem;
+}
+
+.research-details h3 {
+  margin-bottom: .375rem;
+  font: 500 clamp(1.35rem, 2.7vw, 1.65rem)/1.25 Georgia, "Times New Roman", serif;
+  letter-spacing: -.02em;
+}
+
+.research-lab {
+  font-weight: 650;
+}
+
+.research-role {
+  color: var(--secondary);
+  font-size: .875rem;
+}
+
+.research-projects {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.15rem;
+}
+
+.research-projects h4 {
+  margin-bottom: .2rem;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.research-projects p {
+  color: var(--content);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 640px) {
+  .home-content .research-entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+    padding-block: 1.2rem 1.5rem;
+  }
+
+  .research-date {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .15rem .875rem;
+    align-items: baseline;
+  }
+}

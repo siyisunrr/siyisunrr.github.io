@@ -1,0 +1,16 @@
+{{- with .Params.gallery }}
+<section class="moment-gallery" aria-label="Photo gallery" data-photo-carousel>
+  <div class="moment-gallery-track" data-photo-track tabindex="0" role="group" aria-label="Scroll through photos">
+    {{- range . }}
+      {{ partial "moment_photo.html" (dict "page" $ "photo" .) }}
+    {{- end }}
+  </div>
+  {{- if gt (len .) 1 }}
+  <div class="moment-gallery-controls" data-photo-controls hidden>
+    <button type="button" data-photo-prev aria-disabled="true">Previous</button>
+    <p data-photo-position role="status">1 of {{ len . }} photos</p>
+    <button type="button" data-photo-next aria-disabled="false">Next</button>
+  </div>
+  {{- end }}
+</section>
+{{- end }}

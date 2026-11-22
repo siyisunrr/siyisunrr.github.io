@@ -1,0 +1,9 @@
+<div class="moment-placeholder" role="img" aria-label="{{ .Title }}. Photos to follow.">
+{{ if eq .Params.category "sport" }}
+<svg class="placeholder-art" viewBox="0 0 480 300" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2"><path d="M80 46h320v208H80zM116 46v208M364 46v208M116 104h248M116 196h248M240 104v92M80 150h320"/><path stroke-dasharray="3 5" d="M62 150h356"/></g><circle cx="350" cy="88" r="21" fill="var(--tennis-ball)"/><path d="M338 72c13 5 20 16 24 31M329 91c11-1 23 5 32 12" stroke="var(--court-color)" stroke-width="1.5"/></svg>
+<span class="placeholder-word" aria-hidden="true">ON COURT</span>
+{{ else }}
+<svg class="placeholder-art" viewBox="0 0 480 300" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.5"><path d="m84 211 42-128h270l-42 128zM112 211l42-128M180 211l42-128M248 211l42-128M316 211l42-128M98 169h270M112 126h270M171 211l-8 34M303 211l-8 34M142 245h182"/></g><circle cx="373" cy="53" r="18" stroke="currentColor" stroke-width="1.5"/><path d="M373 23v-9M403 53h9M394 31l7-7M351 31l-7-7" stroke="currentColor" stroke-width="1.5"/></svg>
+<span class="placeholder-word" aria-hidden="true">IN COMMUNITY</span>
+{{ end }}<span class="photo-pending">PHOTOS TO FOLLOW</span>
+</div>

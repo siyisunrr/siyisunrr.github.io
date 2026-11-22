@@ -1,7 +1,4 @@
-{{- $.Scratch.Add "index" slice -}}
-{{- range site.RegularPages -}}
-    {{- if and (not .Params.searchHidden) (ne .Layout `archives`) (ne .Layout `search`) }}
-    {{- $.Scratch.Add "index" (dict "title" .Title "content" .Plain "permalink" .Permalink "summary" .Summary) -}}
-    {{- end }}
-{{- end -}}
-{{- $.Scratch.Get "index" | jsonify -}}
+{{- $index := slice (dict "title" "Siyi Sun · About & Research" "content" (printf "%s %s" site.Params.profileMode.subtitle .Plain | plainify) "permalink" .Permalink "summary" site.Params.description "tags" (slice "Research" "Publications")) -}}
+{{- range site.RegularPages -}}{{- if and (not .Params.searchHidden) (ne .Layout "archives") (ne .Layout "search") -}}
+{{- $index = $index | append (dict "title" .Title "content" .Plain "permalink" .Permalink "summary" (.Description | default (.Summary | plainify)) "tags" (.Params.tags | default slice)) -}}
+{{- end -}}{{- end -}}{{- $index | jsonify -}}

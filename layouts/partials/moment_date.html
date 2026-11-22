@@ -1,0 +1,16 @@
+{{- $start := .Date -}}
+{{- if not $start.IsZero -}}
+  {{- $startFormat := "Jan 2, 2006" -}}
+  {{- $endFormat := "Jan 2, 2006" -}}
+  {{- $end := .Params.event_end -}}
+  {{- with $end -}}
+    {{- $end = time.AsTime . -}}
+    {{- if eq $start.Year $end.Year -}}
+      {{- $startFormat = "Jan 2" -}}
+    {{- end -}}
+    {{- if eq ($start.Format "2006-01") ($end.Format "2006-01") -}}
+      {{- $endFormat = "2, 2006" -}}
+    {{- end -}}
+  {{- end -}}
+  <span class="moment-date"><time datetime="{{ $start.Format "2006-01-02" }}">{{ $start.Format $startFormat }}</time>{{ with $end }}–<time datetime="{{ .Format "2006-01-02" }}">{{ .Format $endFormat }}</time>{{ end }}</span>
+{{- end -}}

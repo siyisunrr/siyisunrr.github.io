@@ -1,11 +1,13 @@
 ---
-title: "我的第一篇文章"
-date: 2025-10-07T20:50:00-07:00 # 这是当前时间，您可以不用修改
-draft: false # 确保是 false，这样文章才会被发布
+title: "Hello, world"
+date: 2025-10-07T20:50:00-07:00
+draft: false
+tags: [Personal]
+categories: [Notes]
 ---
 
-你好，世界！hello world
+Hello, world!
 
-这是我网站上的第一篇文章。
-我成功地配置了 `config.yml` 文件，并创建了 `content` 文件夹。
-接下来，我将在这里分享我的想法和作品。
+This is the first post on my website. I have configured the site and created a place to share my thoughts and work.
+
+More to come.

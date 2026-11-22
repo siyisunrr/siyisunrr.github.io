@@ -1,45 +1,19 @@
-<div class="profile">
-    {{- with site.Params.profileMode }}
-    <div class="profile_inner">
-        {{- if .imageUrl -}}
-        <figure class="profile-figure">
-        {{- $img := "" }}
-        {{- if not (urls.Parse .imageUrl).IsAbs }}
-            {{- $img = resources.Get .imageUrl }}
-        {{- end }}
-        {{- if $img }}
-            <img draggable="false" src="{{ $img.Permalink }}" alt="{{ .imageTitle | default "profile image" }}" title="{{ .imageTitle }}" />
-        {{- else }}
-        <img draggable="false" src="{{ .imageUrl | absURL }}" alt="{{ .imageTitle | default "profile image" }}" title="{{ .imageTitle }}" />
-        {{- end }}
-        {{- with site.Params.profileMode.imageCaption }}
-            <figcaption class="profile-caption">{{ . | markdownify }}</figcaption>
-        {{- end }}
-        </figure>
-        {{- end }}
-        <h1>{{ .title | default site.Title | markdownify }}</h1>
-        <span>{{ .subtitle | markdownify }}</span>
-        {{- partial "social_icons.html" -}}
-
-        {{- with .buttons }}
-        <div class="buttons">
-            {{- range . }}
-            <a class="button" href="{{ trim .url " " }}" rel="noopener" title="{{ .name }}">
-                <span class="button-inner">
-                    {{ .name }}
-                    {{- if (findRE "://" .url) }}&nbsp;
-                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
-                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="14" width="14">
-                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
-                        <path d="M15 3h6v6"></path>
-                        <path d="M10 14L21 3"></path>
-                    </svg>
-                    {{- end }}
-                </span>
-            </a>
-            {{- end }}
-        </div>
-        {{- end }}
-    </div>
-    {{- end}}
-</div>
+<section class="profile" aria-labelledby="profile-title">
+{{ with site.Params.profileMode }}
+<div class="profile_inner">
+  <div class="profile-copy">
+    <p class="eyebrow">RESEARCH · NOTES · LIFE</p>
+    <h1 id="profile-title">{{ .title | markdownify }}</h1>
+    <div class="profile-intro">{{ .subtitle | markdownify }}</div>
+    {{ if $.Params.research_experience }}
+    <a class="profile-research-link" href="#research-experience">View research experience</a>
+    {{ end }}
+    <ul class="interest-list" aria-label="Research interests"><li>Optoelectronic materials</li><li>Nanophotonics</li><li>Chip packaging</li></ul>
+    <div class="profile-contact">{{ partial "social_icons.html" }}<a href="mailto:noahsun119@gmail.com">noahsun119@gmail.com</a></div>
+  </div>
+  {{ with .imageUrl }}<figure class="profile-figure">
+    <a href="{{ . | relURL }}" data-lightbox data-gallery="portrait" data-caption="A moment in London" aria-label="Enlarge the London photo"><img src="{{ . | relURL }}" alt="Siyi Sun in London" width="3518" height="5282" fetchpriority="high"><span class="photo-zoom" aria-hidden="true">＋</span></a>
+    <figcaption>A moment in London</figcaption>
+  </figure>{{ end }}
+</div>{{ end }}
+</section>

@@ -80,4 +80,11 @@
 {{- end }}
 {{- end }}
 
+{{ $undated := slice }}
+{{ range $pages }}{{ if .Date.IsZero }}{{ $undated = $undated | append . }}{{ end }}{{ end }}
+{{ with $undated }}
+<section class="undated-archive"><h2>Without a date</h2>
+{{ range . }}<a class="note-row" href="{{ .RelPermalink }}"><span>{{ .Title }}</span><span class="archive-type">{{ .Params.categoryLabel }}</span></a>{{ end }}
+</section>{{ end }}
+<nav class="collection-links" aria-label="More ways to explore"><a href="{{ "tags/" | relURL }}">All tags</a><a href="{{ "categories/" | relURL }}">Categories</a></nav>
 {{- end }}{{/* end main */}}
