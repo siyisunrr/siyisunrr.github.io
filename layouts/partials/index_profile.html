@@ -8,12 +8,12 @@
     {{ if $.Params.research_experience }}
     <a class="profile-research-link" href="#research-experience">View research experience</a>
     {{ end }}
-    <ul class="interest-list" aria-label="Research interests"><li>Optoelectronic materials</li><li>Nanophotonics</li><li>Chip packaging</li></ul>
+    <ul class="interest-list" aria-label="Research interests"><li>Optoelectronic materials</li><li>Nanophotonics</li><li>Photodetectors</li><li>Semiconductor physics and devices</li></ul>
     <div class="profile-contact">{{ partial "social_icons.html" }}<a href="mailto:noahsun119@gmail.com">noahsun119@gmail.com</a></div>
   </div>
   {{ with .imageUrl }}<figure class="profile-figure">
-    <a href="{{ . | relURL }}" data-lightbox data-gallery="portrait" data-caption="A moment in London" aria-label="Enlarge the London photo"><img src="{{ . | relURL }}" alt="Siyi Sun in London" width="3518" height="5282" fetchpriority="high"><span class="photo-zoom" aria-hidden="true">＋</span></a>
-    <figcaption>A moment in London</figcaption>
+    <a href="{{ . | relURL }}" data-lightbox data-gallery="portrait" data-caption="In London" aria-label="Enlarge the London photo"><img src="{{ . | relURL }}" alt="Siyi Sun in London" width="3518" height="5282" fetchpriority="high"><span class="photo-zoom" aria-hidden="true">＋</span></a>
+    <figcaption>In London</figcaption>
   </figure>{{ end }}
 </div>{{ end }}
 </section>

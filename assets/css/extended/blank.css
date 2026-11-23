@@ -55,47 +55,58 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .text-link{color:var(--accent);font-size:.875rem;padding-bottom:5px;border-bottom:1px solid var(--border);white-space:nowrap}
 .text-link:hover{border-color:var(--accent)}
 .section-intro{color:var(--secondary);margin:12px 0 24px;font-size:.94rem}
-.moment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-.moment-card{overflow:hidden;background:var(--entry);border:1px solid var(--border);border-radius:12px;transition:transform .22s,box-shadow .22s}
+.moment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 28px;
+}
+.moment-card{display:flex;flex-direction:column;overflow:hidden;background:var(--entry);border:1px solid var(--border);border-radius:12px;transition:transform .22s,box-shadow .22s}
 .moment-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px #163c2710}
-.moment-image-link{display:block;overflow:hidden}
+.moment-image-link{display:block;flex:none;overflow:hidden}
 .moment-placeholder{aspect-ratio:1.65;position:relative;overflow:hidden;background:var(--solar-bg);color:var(--solar-color)}
 .moment-sport .moment-placeholder{background:var(--court-bg);color:var(--court-color)}
 .placeholder-art{width:100%;height:100%;opacity:.85;display:block}
 .placeholder-word{position:absolute;left:22px;bottom:17px;font-size:.6875rem;font-weight:700;letter-spacing:.18em}
 .photo-pending{position:absolute;top:16px;right:17px;font-size:.6875rem;letter-spacing:.09em;border:1px solid currentColor;padding:3px 8px;border-radius:3px}
-.moment-cover{width:100%;aspect-ratio:1.65;object-fit:cover;transition:transform .4s}.moment-card:hover .moment-cover{transform:scale(1.025)}
+.moment-card:hover .moment-cover{transform:scale(1.025)}
 
-.moment-image-link:has(.moment-cover-portrait) {
+.moment-image-link:has(.moment-cover) {
   display: grid;
-  grid-template-rows: minmax(0, 1fr);
-  justify-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
   aspect-ratio: 1.65;
   padding: .875rem 1rem;
   background: linear-gradient(135deg, var(--solar-bg), var(--surface));
 }
 
-.moment-sport .moment-image-link:has(.moment-cover-portrait) {
+.moment-sport .moment-image-link:has(.moment-cover) {
   background: linear-gradient(135deg, var(--court-bg), var(--surface));
 }
 
-.moment-cover.moment-cover-portrait {
+.moment-cover {
   width: auto;
-  height: 100%;
+  height: auto;
   max-width: 100%;
-  aspect-ratio: auto;
+  max-height: 100%;
   object-fit: contain;
   border-radius: 4px;
   box-shadow: 0 6px 20px #12251d2b;
+  transition: transform .4s;
 }
-.moment-card-body{padding:22px 24px 23px}
+.moment-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px 24px 23px;
+}
 .moment-meta{display:flex;justify-content:space-between;gap:12px;color:var(--accent);font-size:.875rem;font-weight:650;letter-spacing:.06em}
 .moment-meta { flex-wrap: wrap; row-gap: .25rem; }
 .moment-date { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .moment-meta .moment-date { color: var(--secondary); letter-spacing: 0; }
 .moment-card h3{margin:9px 0 10px;font:500 1.55rem/1.3 Georgia,serif;letter-spacing:-.02em}
 .moment-card p{color:var(--secondary);font-size:.94rem}
-.moment-read{margin-top:21px;display:flex;justify-content:space-between;align-items:center;font-size:.875rem;color:var(--accent)}.moment-read span{font-size:1.2rem}
+.moment-read{margin-top:auto;padding-top:21px;display:flex;justify-content:space-between;align-items:center;font-size:.875rem;color:var(--accent)}.moment-read span{font-size:1.2rem}
 .note-row{display:flex;gap:20px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding:21px 0;color:var(--primary);font-size:1.05rem}
 .note-row:hover{color:var(--accent)}.note-row time,.archive-type{color:var(--secondary);font-size:.875rem;white-space:nowrap}
 .home-notes .note-row:first-of-type{margin-top:12px}
@@ -234,7 +245,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
  .profile-copy h1{margin:10px 0 20px;font-size:2.8rem}.main .profile{padding-bottom:34px}.home-content{padding-top:26px}
  .home-content h2,.section-heading h2{font-size:1.8rem}.home-content h2#publications+ul{padding:18px}
  .section-heading{gap:12px}.section-heading .eyebrow{font-size:.625rem;letter-spacing:.12em}
- .moment-grid{grid-template-columns:1fr;gap:24px}.home-moments,.home-notes{margin-top:36px;padding-top:28px}
+ .moment-grid{grid-template-columns:1fr;grid-auto-rows:auto;gap:24px}.home-moments,.home-notes{margin-top:36px;padding-top:28px}
  .moment-card-body{padding:20px}.collection-bar{align-items:start;flex-direction:column;gap:13px}
  .moment-filters button{padding:8px 12px}.collection-links{gap:16px;margin-top:25px}
  .moment-hero-placeholder .moment-placeholder{aspect-ratio:1.65}

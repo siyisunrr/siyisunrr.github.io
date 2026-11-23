@@ -1,6 +1,6 @@
 # Moments
 
-The homepage features the first two entries in the Moments section, ordered by weight.
+The homepage features the two most recent Moments. The collection and activity navigation follow the same newest-first order.
 The collection supports Sport and Academic life filters. Each entry has a detail page, tags, a table of contents, and a copy-link button.
 
 ## Add details

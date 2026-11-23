@@ -12,7 +12,7 @@
 {{- end -}}
 {{- $alt := $photo.alt | default $photo.caption -}}
 {{- if .cover -}}
-<img class="moment-cover{{ if gt $height $width }} moment-cover-portrait{{ end }}"
+<img class="moment-cover"
   src="{{ $thumb }}" alt="{{ $alt }}" loading="lazy" decoding="async"
   {{ with $width }}width="{{ . }}"{{ end }} {{ with $height }}height="{{ . }}"{{ end }}>
 {{- else -}}
