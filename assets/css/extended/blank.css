@@ -54,7 +54,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .section-heading .eyebrow{margin-bottom:9px}
 .text-link{color:var(--accent);font-size:.875rem;padding-bottom:5px;border-bottom:1px solid var(--border);white-space:nowrap}
 .text-link:hover{border-color:var(--accent)}
-.section-intro{color:var(--secondary);margin:12px 0 24px;font-size:.94rem}
+.home-moments .moment-grid{margin-top:20px}
 .moment-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

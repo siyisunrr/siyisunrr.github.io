@@ -1,5 +1,11 @@
 ---
 title: ""
+featured_moments:
+  - page: /moments/tennis
+    title: Serving under the court lights
+    cover: serve.jpg
+  - page: /moments/photovoltaics
+    cover: symposium-dinner.jpg
 research_experience:
   - start: "2023-03"
     end: "2024-06"

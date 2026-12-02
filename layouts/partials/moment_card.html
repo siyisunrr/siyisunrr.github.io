@@ -1,6 +1,18 @@
+{{ $title := .title | default .page.Title }}
+{{ $cover := .cover }}
+{{ with .page }}
 <article class="moment-card moment-{{ .Params.category }}" data-category="{{ .Params.category }}">
-  <a class="moment-image-link" href="{{ .RelPermalink }}" aria-label="Read {{ .Title }}">{{ if .Params.gallery }}{{ partial "moment_photo.html" (dict "page" . "photo" (index .Params.gallery 0) "cover" true) }}{{ else }}{{ partial "moment_placeholder.html" . }}{{ end }}</a>
+  <a class="moment-image-link" href="{{ .RelPermalink }}" aria-label="Read {{ $title }}">
+    {{ with .Params.gallery }}
+      {{ $photo := index . 0 }}
+      {{ with where . "src" $cover }}{{ $photo = index . 0 }}{{ end }}
+      {{ partial "moment_photo.html" (dict "page" $.page "photo" $photo "cover" true) }}
+    {{ else }}
+      {{ partial "moment_placeholder.html" . }}
+    {{ end }}
+  </a>
   <div class="moment-card-body"><div class="moment-meta"><span>{{ .Params.categoryLabel }}</span>{{ partial "moment_date.html" . }}</div>
-    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Description }}</p><a class="moment-read" href="{{ .RelPermalink }}">Read the moment <span aria-hidden="true">＋</span></a>
+    <h3><a href="{{ .RelPermalink }}">{{ $title }}</a></h3><p>{{ .Description }}</p><a class="moment-read" href="{{ .RelPermalink }}">Read the moment <span aria-hidden="true">＋</span></a>
   </div>
 </article>
+{{ end }}

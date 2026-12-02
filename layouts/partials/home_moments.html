@@ -1,10 +1,15 @@
-{{ $moments := where site.RegularPages "Section" "moments" }}{{ with $moments }}
+{{ with .Params.featured_moments }}
 <section class="home-moments" aria-labelledby="moments-heading">
-  <div class="section-heading"><div><p class="eyebrow">A LITTLE BEYOND RESEARCH</p><h2 id="moments-heading">Beyond the lab</h2></div><a class="text-link" href="{{ "moments/" | relURL }}">All moments</a></div>
-  <p class="section-intro">On the court, at conferences, and in the moments between.</p>
-  <div class="moment-grid">{{ range first 2 .ByDate.Reverse }}{{ partial "moment_card.html" . }}{{ end }}</div>
+  <div class="section-heading"><h2 id="moments-heading">Beyond the lab</h2><a class="text-link" href="{{ "moments/" | relURL }}">All moments</a></div>
+  <div class="moment-grid">
+    {{ range $feature := . }}
+      {{ with site.GetPage $feature.page }}
+        {{ partial "moment_card.html" (dict "page" . "title" $feature.title "cover" $feature.cover) }}
+      {{ end }}
+    {{ end }}
+  </div>
 </section>{{ end }}
 <section class="home-notes" aria-labelledby="notes-heading">
-  <div class="section-heading"><div><p class="eyebrow">THOUGHTS ALONG THE WAY</p><h2 id="notes-heading">Notebook</h2></div><a class="text-link" href="{{ "posts/" | relURL }}">All notes</a></div>
+  <div class="section-heading"><h2 id="notes-heading">Notebook</h2><a class="text-link" href="{{ "posts/" | relURL }}">All notes</a></div>
   {{ range first 3 (where site.RegularPages "Section" "posts").ByDate.Reverse }}<a class="note-row" href="{{ .RelPermalink }}"><span>{{ .Title }}</span>{{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02, 2006" }}</time>{{ end }}</a>{{ end }}
 </section>

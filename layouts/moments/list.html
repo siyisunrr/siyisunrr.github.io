@@ -2,7 +2,7 @@
 <header class="moments-header"><p class="eyebrow">LIFE, IN BETWEEN</p><h1>Moments</h1><p>{{ .Description }}</p></header>
 <section data-moment-collection aria-label="Moments">
   <div class="collection-bar"><div class="moment-filters" role="group" aria-label="Filter moments" hidden><button type="button" data-filter="all" aria-pressed="true">All moments</button><button type="button" data-filter="sport" aria-pressed="false">Sport</button><button type="button" data-filter="academic" aria-pressed="false">Academic life</button></div><span class="collection-count" aria-live="polite">{{ len .RegularPages }} moments</span></div>
-  <div class="moment-grid">{{ range .RegularPages.ByDate.Reverse }}{{ partial "moment_card.html" . }}{{ end }}</div><p class="filter-empty" hidden>No moments in this category yet.</p>
+  <div class="moment-grid">{{ range .RegularPages.ByDate.Reverse }}{{ partial "moment_card.html" (dict "page" .) }}{{ end }}</div><p class="filter-empty" hidden>No moments in this category yet.</p>
 </section>
 <nav class="collection-links" aria-label="More ways to explore"><a href="{{ "archives/" | relURL }}">Browse the archive</a><a href="{{ "tags/" | relURL }}">Explore tags</a><a href="{{ "moments/index.xml" | relURL }}">Subscribe via RSS</a></nav>
 {{ end }}
